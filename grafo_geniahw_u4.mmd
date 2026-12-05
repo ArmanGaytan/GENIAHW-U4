@@ -1,0 +1,27 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	validar_entrada(validar_entrada)
+	recuperar_fuentes(recuperar_fuentes)
+	generar_ejercicio(generar_ejercicio)
+	verificar_ejercicio(verificar_ejercicio)
+	preparar_borrador(preparar_borrador)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> validar_entrada;
+	generar_ejercicio -. &nbsp;terminar&nbsp; .-> __end__;
+	generar_ejercicio -. &nbsp;verificar&nbsp; .-> verificar_ejercicio;
+	recuperar_fuentes -. &nbsp;terminar&nbsp; .-> __end__;
+	recuperar_fuentes -. &nbsp;generar&nbsp; .-> generar_ejercicio;
+	validar_entrada -. &nbsp;terminar&nbsp; .-> __end__;
+	validar_entrada -. &nbsp;recuperar&nbsp; .-> recuperar_fuentes;
+	verificar_ejercicio -. &nbsp;terminar&nbsp; .-> __end__;
+	verificar_ejercicio -. &nbsp;corregir&nbsp; .-> generar_ejercicio;
+	verificar_ejercicio -. &nbsp;preparar&nbsp; .-> preparar_borrador;
+	preparar_borrador --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
