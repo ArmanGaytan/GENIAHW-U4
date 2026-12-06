@@ -10,10 +10,15 @@ graph TD;
 	generar_ejercicio(generar_ejercicio)
 	verificar_ejercicio(verificar_ejercicio)
 	preparar_borrador(preparar_borrador)
+	aprobar_ejercicio(aprobar_ejercicio)
+	enviar_telegram(enviar_telegram)
 	__end__([<p>__end__</p>]):::last
 	__start__ --> validar_entrada;
+	aprobar_ejercicio -. &nbsp;terminar&nbsp; .-> __end__;
+	aprobar_ejercicio -. &nbsp;enviar&nbsp; .-> enviar_telegram;
 	generar_ejercicio -. &nbsp;terminar&nbsp; .-> __end__;
 	generar_ejercicio -. &nbsp;verificar&nbsp; .-> verificar_ejercicio;
+	preparar_borrador --> aprobar_ejercicio;
 	recuperar_fuentes -. &nbsp;terminar&nbsp; .-> __end__;
 	recuperar_fuentes -. &nbsp;generar&nbsp; .-> generar_ejercicio;
 	validar_entrada -. &nbsp;terminar&nbsp; .-> __end__;
@@ -21,7 +26,7 @@ graph TD;
 	verificar_ejercicio -. &nbsp;terminar&nbsp; .-> __end__;
 	verificar_ejercicio -. &nbsp;corregir&nbsp; .-> generar_ejercicio;
 	verificar_ejercicio -. &nbsp;preparar&nbsp; .-> preparar_borrador;
-	preparar_borrador --> __end__;
+	enviar_telegram --> __end__;
 	classDef default fill:#f2f0ff,line-height:1.2
 	classDef first fill-opacity:0
 	classDef last fill:#bfb6fc

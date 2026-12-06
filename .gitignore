@@ -32,3 +32,9 @@ logs/
 # Archivos del sistema operativo
 .DS_Store
 Thumbs.db
+
+# Memoria persistente del agente
+memoria/
+
+# Evidencias pendientes de revision
+evidencias/
