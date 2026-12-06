@@ -23,6 +23,9 @@ class EstadoAgente(TypedDict):
     estado: NotRequired[str]
     error: NotRequired[str]
     intentos: NotRequired[int]
+    llamadas_modelo: NotRequired[int]
+    llamadas_mcp: NotRequired[int]
+    categoria_error: NotRequired[str]
 
     # Aprobacion humana
     aprobado: NotRequired[bool]
@@ -30,3 +33,4 @@ class EstadoAgente(TypedDict):
     # Distribucion
     enviado: NotRequired[bool]
     message_id: NotRequired[int]
+    hash_borrador_aprobado: NotRequired[str]

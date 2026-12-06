@@ -97,6 +97,22 @@ def mostrar_estado(estado):
     print("Estado:", estado.get("estado"))
     print("Fuentes:", len(estado.get("fuentes", [])))
     print("Intentos:", estado.get("intentos", 0))
+    print(
+        "Llamadas al modelo:",
+        estado.get("llamadas_modelo", "No registrado")
+    )
+
+    print(
+        "Llamadas MCP:",
+        estado.get("llamadas_mcp", "No registrado")
+    )
+
+    if estado.get("categoria_error"):
+
+        print(
+            "Categoria del error:",
+            estado["categoria_error"]
+        )
     print("Aprobado:", estado.get("aprobado", False))
     print("Enviado:", estado.get("enviado", False))
 
